@@ -247,7 +247,7 @@ title: TXT → EPUB
 </style>
 
 <div class="txt2epub-app">
-  <p class="t2e-subtitle">원본 인코딩(ANSI, EUC-KR, UTF-16 등)을 UTF-8로 자동 정규화한 뒤 EPUB으로 변환합니다.</p>
+  <p class="t2e-subtitle">UTF-8로 인코딩 변환 후 EPUB으로 변환합니다.</p>
 
   <div id="t2eDropZone" class="t2e-drop-zone">
     <p class="t2e-drop-title">여기에 .txt 파일을 드래그 앤 드롭하거나 클릭해 선택하세요</p>
