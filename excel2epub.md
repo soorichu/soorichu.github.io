@@ -557,19 +557,19 @@ title: Excel → EPUB
   <div id="e2eWorkspace" class="e2e-hidden">
     <div class="e2e-meta-bar">
       <div class="e2e-meta-field">
-        <label for="e2eBookTitleInput">도서 제목 (기본: 원본 파일명)</label>
+        <label for="e2eBookTitleInput">도서 제목</label>
         <input type="text" id="e2eBookTitleInput" />
       </div>
       <div class="e2e-meta-field">
-        <label for="e2eBookAuthorInput">저자 (자동 오늘 날짜)</label>
+        <label for="e2eBookAuthorInput">저자(날짜)</label>
         <input type="text" id="e2eBookAuthorInput" />
       </div>
       <div class="e2e-meta-field">
-        <label>총 단어(행) 수</label>
+        <label>총 단어</label>
         <input type="text" id="e2eRowCountDisplay" readonly style="background:#f1f5f9; color:#475569;" />
       </div>
       <div class="e2e-meta-field">
-        <label>생성될 챕터(목차) 수</label>
+        <label>총 목차</label>
         <input type="text" id="e2eTocCountDisplay" readonly style="background:#fdf2f2; color:#ac4142; font-weight:700; border-color:#f3c6c6;" />
       </div>
     </div>
