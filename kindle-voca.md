@@ -373,19 +373,79 @@ title: Kindle Vocab 추출기
       grid-template-columns: 1fr;
     }
   }
+
+    .kvoca-app .kv-source-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kvoca-app .kv-source-card {
+    border: 2px dashed var(--kv-border);
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 128px;
+  }
+
+  .kvoca-app .kv-source-card:hover,
+  .kvoca-app .kv-source-card.dragover {
+    border-color: var(--kv-primary);
+    background-color: var(--kv-primary-soft);
+  }
+
+  .kvoca-app .kv-source-card.loaded {
+    border-style: solid;
+    border-color: var(--kv-success);
+    background-color: #f0fdf4;
+  }
+
+  .kvoca-app .kv-source-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--kv-text);
+    margin: 0;
+  }
+
+  .kvoca-app .kv-source-desc {
+    font-size: 0.8rem;
+    color: var(--kv-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .kvoca-app .kv-source-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>
 
 <div class="kvoca-app">
-  <!-- 1단계: 킨들 연결 & vocab.db 업로드 -->
-  <div class="kv-top-actions">
-    <button type="button" id="kvConnectKindleBtn" class="kv-btn kv-btn-primary">킨들 기기 연결</button>
-    <button type="button" id="kvReloadKindleBtn" class="kv-btn kv-btn-outline kv-hidden">이전 킨들 다시 읽기</button>
-  </div>
+  <!-- 1단계: 킨들 기기 연결 또는 vocab.db 직접 넣기 -->
+  <div class="kv-source-grid">
+    <div id="kvConnectCard" class="kv-source-card" role="button" tabindex="0">
+      <p class="kv-source-title">킨들 기기 연결</p>
+      <p class="kv-source-desc">드라이브(E: 등)로 잡히는 모델에서 vocab.db 자동 탐색</p>
+      <button type="button" id="kvConnectKindleBtn" class="kv-btn kv-btn-primary" style="margin-top:4px;">킨들 기기 연결</button>
+      <button type="button" id="kvReloadKindleBtn" class="kv-btn kv-btn-outline kv-hidden" style="margin-top:4px;">이전 킨들 다시 읽기</button>
+    </div>
 
-  <div id="kvDbDropZone" class="kv-drop-zone">
-    <p class="kv-drop-text">system/vocabulary 폴더의 vocab.db 를 넣어주세요.</p>
-    <span id="kvDbBadge" class="kv-drop-badge kv-hidden"></span>
-    <input type="file" id="kvDbInput" accept=".db,.sqlite,.sqlite3,application/octet-stream" hidden />
+    <div id="kvDbDropZone" class="kv-source-card">
+      <p class="kv-source-title">vocab.db 직접 넣기</p>
+      <p class="kv-source-desc">MTP 연결 모델 · system/vocabulary 폴더의 vocab.db</p>
+      <span id="kvDbBadge" class="kv-drop-badge kv-hidden"></span>
+      <input type="file" id="kvDbInput" accept=".db,.sqlite,.sqlite3,application/octet-stream" hidden />
+    </div>
   </div>
 
   <div id="kvStatus" class="kv-status"></div>
