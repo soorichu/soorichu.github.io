@@ -1,12 +1,7 @@
-\---
-
+---
 layout: page
-
 title: Kindle Vocab 추출기
-
-\---
-
-
+---
 
 {% raw %}
 
