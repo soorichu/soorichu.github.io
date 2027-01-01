@@ -39,18 +39,47 @@ title: Kindle Vocab 추출기
     box-sizing: border-box;
   }
 
-  /* 1단계: 기기 연결 버튼 + vocab.db 드롭존 */
-  .kvoca-app .kv-top-actions {
+  /* 1단계: 추출 프로그램 + vocab.db 드롭존 */
+  .kvoca-app .kv-source-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .kvoca-app .kv-tool-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px 18px;
+    text-align: center;
+    background-color: #f8fafc;
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 152px;
+  }
+
+  .kvoca-app .kv-tool-desc {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--kv-text);
+    margin: 0;
+  }
+
+  .kvoca-app .kv-tool-info {
+    font-size: 0.75rem;
+    color: var(--kv-muted);
+    margin: 2px 0 0 0;
+    line-height: 1.4;
+    word-break: keep-all;
   }
 
   .kvoca-app .kv-drop-zone {
     border: 2px dashed var(--kv-border);
     border-radius: 10px;
-    padding: 28px 16px;
+    padding: 22px 18px;
     text-align: center;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -59,7 +88,7 @@ title: Kindle Vocab 추출기
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-bottom: 16px;
+    min-height: 152px;
   }
 
   .kvoca-app .kv-drop-zone:hover,
@@ -76,7 +105,7 @@ title: Kindle Vocab 추출기
 
   .kvoca-app .kv-drop-text {
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--kv-text);
     margin: 0;
   }
@@ -301,7 +330,7 @@ title: Kindle Vocab 추출기
 
   /* 공통 버튼 */
   .kvoca-app .kv-btn {
-    padding: 9px 15px;
+    padding: 9px 16px;
     border: none;
     border-radius: 8px;
     font-size: 0.86rem;
@@ -335,16 +364,6 @@ title: Kindle Vocab 추출기
     background-color: #cbd5e1;
   }
 
-  .kvoca-app .kv-btn-outline {
-    background-color: #ffffff;
-    color: var(--kv-primary);
-    border: 1px solid var(--kv-primary-border);
-  }
-
-  .kvoca-app .kv-btn-outline:hover:not(:disabled) {
-    background-color: var(--kv-primary-soft);
-  }
-
   .kvoca-app .kv-btn-danger {
     background-color: var(--kv-danger-soft);
     color: var(--kv-danger);
@@ -369,80 +388,24 @@ title: Kindle Vocab 추출기
   }
 
   @media (max-width: 720px) {
+    .kvoca-app .kv-source-grid,
     .kvoca-app .kv-dict-grid {
       grid-template-columns: 1fr;
     }
   }
-
-    .kvoca-app .kv-source-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .kvoca-app .kv-source-card {
-    border: 2px dashed var(--kv-border);
-    border-radius: 10px;
-    padding: 24px 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    background-color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 128px;
-  }
-
-  .kvoca-app .kv-source-card:hover,
-  .kvoca-app .kv-source-card.dragover {
-    border-color: var(--kv-primary);
-    background-color: var(--kv-primary-soft);
-  }
-
-  .kvoca-app .kv-source-card.loaded {
-    border-style: solid;
-    border-color: var(--kv-success);
-    background-color: #f0fdf4;
-  }
-
-  .kvoca-app .kv-source-title {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--kv-text);
-    margin: 0;
-  }
-
-  .kvoca-app .kv-source-desc {
-    font-size: 0.8rem;
-    color: var(--kv-muted);
-    margin: 0;
-  }
-
-  @media (max-width: 720px) {
-    .kvoca-app .kv-source-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
 </style>
 
 <div class="kvoca-app">
-  <!-- 1단계: 킨들 기기 연결 또는 vocab.db 직접 넣기 -->
+  <!-- 1단계: voca 추출 프로그램 다운로드 & vocab.db 넣기 -->
   <div class="kv-source-grid">
-    <div id="kvConnectCard" class="kv-source-card" role="button" tabindex="0">
-      <p class="kv-source-title">킨들 기기 연결</p>
-      <p class="kv-source-desc">드라이브(E: 등)로 잡히는 모델에서 vocab.db 자동 탐색</p>
-      <button type="button" id="kvConnectKindleBtn" class="kv-btn kv-btn-primary" style="margin-top:4px;">킨들 기기 연결</button>
-      <button type="button" id="kvReloadKindleBtn" class="kv-btn kv-btn-outline kv-hidden" style="margin-top:4px;">이전 킨들 다시 읽기</button>
+    <div class="kv-tool-card">
+      <p class="kv-tool-desc">윈도우에서 킨들의 vocab.db 추출 프로그램</p>
+      <button type="button" id="kvDownloadBatBtn" class="kv-btn kv-btn-primary">voca 추출 프로그램</button>
+      <p class="kv-tool-info">ⓘ 구형기기는 E:\system\vocabulary\vocab.db 경로에서 vocab.db 파일을 추출할 수 있습니다</p>
     </div>
 
-    <div id="kvDbDropZone" class="kv-source-card">
-      <p class="kv-source-title">vocab.db 직접 넣기</p>
-      <p class="kv-source-desc">MTP 연결 모델 · system/vocabulary 폴더의 vocab.db</p>
+    <div id="kvDbDropZone" class="kv-drop-zone">
+      <p class="kv-drop-text">vocab.db 파일을 넣어주세요</p>
       <span id="kvDbBadge" class="kv-drop-badge kv-hidden"></span>
       <input type="file" id="kvDbInput" accept=".db,.sqlite,.sqlite3,application/octet-stream" hidden />
     </div>
@@ -473,9 +436,8 @@ title: Kindle Vocab 추출기
 
   <!-- 삭제 발생 시 저장 안내 바 -->
   <div id="kvDirtyBar" class="kv-dirty-bar kv-hidden">
-    <span>삭제 변경 사항이 반영되었습니다. 킨들에 적용하려면 DB를 저장하세요.</span>
+    <span>삭제 변경 사항이 반영되었습니다. 킨들에 적용하려면 수정된 DB를 저장해 덮어써 주세요.</span>
     <div class="kv-toolbar-right">
-      <button type="button" id="kvSaveToKindleBtn" class="kv-btn kv-btn-primary kv-hidden">킨들 vocab.db에 저장</button>
       <button type="button" id="kvDownloadDbBtn" class="kv-btn kv-btn-secondary">수정된 vocab.db 다운로드</button>
     </div>
   </div>
@@ -507,8 +469,7 @@ title: Kindle Vocab 추출기
     const DICT_IDX_URL = "/assets/dict/E-K.idx";
     const DICT_DATA_URL = "/assets/dict/E-K.dict";
 
-    const connectBtn = document.getElementById("kvConnectKindleBtn");
-    const reloadBtn = document.getElementById("kvReloadKindleBtn");
+    const downloadBatBtn = document.getElementById("kvDownloadBatBtn");
     const dbDropZone = document.getElementById("kvDbDropZone");
     const dbInput = document.getElementById("kvDbInput");
     const dbBadge = document.getElementById("kvDbBadge");
@@ -522,7 +483,6 @@ title: Kindle Vocab 추출기
     const noDictBtn = document.getElementById("kvNoDictBtn");
 
     const dirtyBar = document.getElementById("kvDirtyBar");
-    const saveToKindleBtn = document.getElementById("kvSaveToKindleBtn");
     const downloadDbBtn = document.getElementById("kvDownloadDbBtn");
 
     const bookStep = document.getElementById("kvBookStep");
@@ -537,8 +497,6 @@ title: Kindle Vocab 추출기
 
     let sqlPromise = null;
     let dbInstance = null;
-    let dbFileHandle = null;
-    let savedDirHandle = null;
     let isDirty = false;
 
     let allRecords = [];
@@ -546,15 +504,11 @@ title: Kindle Vocab 추출기
 
     // 사전 모드: null | 'builtin' | 'custom' | 'none'
     let currentDictMode = null;
-    let builtinCache = null; // { idxMap, dictBytes }
+    let builtinCache = null;
     let customIdxFile = null;
     let customDictFile = null;
     let activeIdxMap = null;
     let activeDictBytes = null;
-
-    const IDB_NAME = "kindle-voca-handles";
-    const IDB_STORE = "handles";
-    const IDB_KEY = "kindle-root";
 
     function setStatus(msg, type = "error") {
       statusEl.textContent = msg;
@@ -563,121 +517,112 @@ title: Kindle Vocab 추출기
       else if (type === "success") statusEl.classList.add("success");
     }
 
-    function openHandleDb() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
+    // get_kindle_voca.bat 다운로드
+    downloadBatBtn.addEventListener("click", () => {
+      const batLines = [
+        "@echo off",
+        "chcp 65001 >nul",
+        'set "SCRIPT_PATH=%~f0"',
+        'powershell -NoProfile -ExecutionPolicy Bypass -Command "$lines = Get-Content -LiteralPath $env:SCRIPT_PATH -Encoding UTF8; $idx = [Array]::IndexOf($lines, \'#PS_START\'); Invoke-Expression (($lines[($idx+1)..($lines.Length-1)]) -join [Environment]::NewLine)"',
+        "pause",
+        "exit /b",
+        "#PS_START",
+        "",
+        '$ErrorActionPreference = "Stop"',
+        "",
+        "function Get-ShellSubItem($folder, $targetName) {",
+        "    if (-not $folder) { return $null }",
+        "    $item = $folder.ParseName($targetName)",
+        "    if ($item) { return $item }",
+        "    return ($folder.Items() | Where-Object { $_.Name -ieq $targetName } | Select-Object -First 1)",
+        "}",
+        "",
+        'Write-Host "연결된 킨들 기기를 찾는 중..." -ForegroundColor Cyan',
+        "",
+        "$shell = New-Object -ComObject Shell.Application",
+        "$thisPC = $shell.NameSpace(17)",
+        "",
+        "$kindle = $thisPC.Items() | Where-Object { $_.Name -match 'Kindle' } | Select-Object -First 1",
+        "if (-not $kindle) {",
+        '    Write-Host "[오류] 연결된 킨들을 찾지 못했습니다. USB 케이블 연결과 화면 잠금 해제를 확인해 주세요." -ForegroundColor Red',
+        "    return",
+        "}",
+        "",
+        'Write-Host "기기 감지됨: $($kindle.Name)" -ForegroundColor Green',
+        "",
+        '$systemItem = Get-ShellSubItem $kindle.GetFolder "system"',
+        "",
+        "if (-not $systemItem) {",
+        "    foreach ($storage in $kindle.GetFolder.Items()) {",
+        "        if ($storage.IsFolder) {",
+        '            $found = Get-ShellSubItem $storage.GetFolder "system"',
+        "            if ($found) {",
+        "                $systemItem = $found",
+        "                break",
+        "            }",
+        "        }",
+        "    }",
+        "}",
+        "",
+        "if (-not $systemItem) {",
+        '    Write-Host "[오류] 킨들 내부에서 system 폴더를 찾지 못했습니다." -ForegroundColor Red',
+        '    Write-Host "팁: 파일 탐색기에서 숨긴 항목 표시를 켜거나, 킨들 잠금을 해제한 뒤 다시 실행해 보세요." -ForegroundColor Yellow',
+        "    return",
+        "}",
+        "",
+        '$vocabDir = Get-ShellSubItem $systemItem.GetFolder "vocabulary"',
+        "if (-not $vocabDir) {",
+        '    Write-Host "[오류] system/vocabulary 폴더가 없습니다. 킨들에서 단어를 한 번 이상 조회했는지 확인해 주세요." -ForegroundColor Red',
+        "    return",
+        "}",
+        "",
+        '$vocabDb = Get-ShellSubItem $vocabDir.GetFolder "vocab.db"',
+        "if (-not $vocabDb) {",
+        '    Write-Host "[오류] vocab.db 파일을 찾지 못했습니다." -ForegroundColor Red',
+        "    return",
+        "}",
+        "",
+        '$desktopPath = [Environment]::GetFolderPath("Desktop")',
+        '$destFile = Join-Path $desktopPath "vocab.db"',
+        "",
+        "if (Test-Path -LiteralPath $destFile) {",
+        "    Remove-Item -LiteralPath $destFile -Force",
+        "}",
+        "",
+        'Write-Host "vocab.db를 바탕화면으로 복사하는 중..." -ForegroundColor Cyan',
+        "$desktopFolder = $shell.NameSpace($desktopPath)",
+        "$desktopFolder.CopyHere($vocabDb, 16)",
+        "",
+        "$copied = $false",
+        "for ($i = 0; $i -lt 50; $i++) {",
+        "    if ((Test-Path -LiteralPath $destFile) -and ((Get-Item -LiteralPath $destFile).Length -gt 0)) {",
+        "        $copied = $true",
+        "        break",
+        "    }",
+        "    Start-Sleep -Milliseconds 300",
+        "}",
+        "",
+        "if ($copied) {",
+        "    $sizeKB = [math]::Round((Get-Item -LiteralPath $destFile).Length / 1KB, 1)",
+        '    Write-Host ""',
+        '    Write-Host "[완료] 바탕화면에 vocab.db ($sizeKB KB) 복사가 완료되었습니다!" -ForegroundColor Green',
+        '    Write-Host "경로: $destFile" -ForegroundColor Gray',
+        "} else {",
+        '    Write-Host "[실패] 파일 복사가 시간 내에 완료되지 않았습니다." -ForegroundColor Red',
+        "}"
+      ];
 
-    async function saveKindleHandle(handle) {
-      try {
-        const db = await openHandleDb();
-        const tx = db.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
-      } catch (e) {}
-    }
-
-    async function loadKindleHandle() {
-      try {
-        const db = await openHandleDb();
-        return new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function findVocabDbInDirectory(dirHandle) {
-      try { return await dirHandle.getFileHandle("vocab.db"); } catch (e) {}
-      try {
-        const vocabDir = await dirHandle.getDirectoryHandle("vocabulary");
-        return await vocabDir.getFileHandle("vocab.db");
-      } catch (e) {}
-      try {
-        const sysDir = await dirHandle.getDirectoryHandle("system");
-        const vocabDir = await sysDir.getDirectoryHandle("vocabulary");
-        return await vocabDir.getFileHandle("vocab.db");
-      } catch (e) {}
-      return null;
-    }
-
-    async function readFromDirHandle(dirHandle) {
-      setStatus("킨들에서 vocab.db를 찾는 중...", "info");
-      const fileHandle = await findVocabDbInDirectory(dirHandle);
-      if (!fileHandle) {
-        setStatus("선택한 폴더에서 vocab.db를 찾지 못했습니다. 킨들 드라이브나 system/vocabulary 폴더를 선택해 주세요.");
-        return;
-      }
-      dbFileHandle = fileHandle;
-      const file = await fileHandle.getFile();
-      await loadVocabDb(file, `자동 인식: ${dirHandle.name} / vocab.db`);
-    }
-
-    if (!("showDirectoryPicker" in window)) {
-      connectBtn.disabled = true;
-      connectBtn.textContent = "킨들 기기 연결 (Chrome/Edge 지원)";
-    } else {
-      loadKindleHandle().then((handle) => {
-        if (handle) {
-          savedDirHandle = handle;
-          reloadBtn.classList.remove("kv-hidden");
-        }
-      });
-    }
-
-    connectBtn.addEventListener("click", async () => {
-      if (!("showDirectoryPicker" in window)) return;
-      try {
-        const dirHandle = await window.showDirectoryPicker({
-          id: "kindle-drive-picker",
-          mode: "readwrite",
-        });
-        savedDirHandle = dirHandle;
-        await saveKindleHandle(dirHandle);
-        reloadBtn.classList.remove("kv-hidden");
-        await readFromDirHandle(dirHandle);
-      } catch (err) {
-        if (err.name === "AbortError") return;
-        try {
-          const dirHandle = await window.showDirectoryPicker({
-            id: "kindle-drive-picker",
-            mode: "read",
-          });
-          savedDirHandle = dirHandle;
-          await saveKindleHandle(dirHandle);
-          reloadBtn.classList.remove("kv-hidden");
-          await readFromDirHandle(dirHandle);
-        } catch (e2) {
-          if (e2.name === "AbortError") return;
-          console.error(e2);
-          setStatus("킨들 드라이브에 접근하지 못했습니다. 아래 영역에 vocab.db를 직접 넣어 주세요.");
-        }
-      }
-    });
-
-    reloadBtn.addEventListener("click", async () => {
-      if (!savedDirHandle) return;
-      try {
-        let perm = await savedDirHandle.queryPermission({ mode: "read" });
-        if (perm !== "granted") {
-          perm = await savedDirHandle.requestPermission({ mode: "read" });
-          if (perm !== "granted") {
-            setStatus("킨들 폴더 읽기 권한이 필요합니다.");
-            return;
-          }
-        }
-        await readFromDirHandle(savedDirHandle);
-      } catch (err) {
-        console.error(err);
-        setStatus("이전 킨들 드라이브를 열 수 없습니다. '킨들 기기 연결' 버튼으로 다시 선택해 주세요.");
-      }
+      // .bat 파일은 BOM 없는 UTF-8 + CRLF(\r\n)로 생성해야 cmd.exe에서 오류 없이 실행됨
+      const batText = batLines.join("\r\n") + "\r\n";
+      const blob = new Blob([batText], { type: "application/octet-stream" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "get_kindle_voca.bat";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     function getSqlInstance() {
@@ -708,11 +653,7 @@ title: Kindle Vocab 추출기
       });
     }
 
-    bindDropZone(dbDropZone, dbInput, (files) => {
-      dbFileHandle = null;
-      loadVocabDb(files[0]);
-    });
-
+    bindDropZone(dbDropZone, dbInput, (files) => loadVocabDb(files[0]));
     bindDropZone(customDictZone, dictInput, (files) => handleCustomDictFiles(files));
 
     function formatDate(ms) {
@@ -747,6 +688,25 @@ title: Kindle Vocab 추출기
         .trim();
     }
 
+    // '[' 와 ']'을 기준으로 발음과 뜻 분리
+    // 예: "iridescent[ìrədésnt] 무지개빛의, 번뜩이는 a. 무지개 빛깔의"
+    //  -> pron: "[ìrədésnt]", mean: "무지개빛의, 번뜩이는 a. 무지개 빛깔의"
+    function splitPronunciationAndMeaning(cleanedText) {
+      const text = String(cleanedText || "").trim();
+      if (!text) return { pron: "", mean: "" };
+
+      const openIdx = text.indexOf("[");
+      const closeIdx = openIdx !== -1 ? text.indexOf("]", openIdx + 1) : -1;
+
+      if (openIdx !== -1 && closeIdx !== -1) {
+        const pron = text.slice(openIdx, closeIdx + 1).trim();
+        const mean = text.slice(closeIdx + 1).trim();
+        return { pron, mean };
+      }
+
+      return { pron: "", mean: text };
+    }
+
     function parseStarDictIdx(buffer) {
       const bytes = new Uint8Array(buffer);
       const view = new DataView(buffer);
@@ -772,8 +732,8 @@ title: Kindle Vocab 추출기
       return map;
     }
 
-    function lookupMeaning(word, stem) {
-      if (!activeIdxMap || !activeDictBytes) return "";
+    function lookupEntry(word, stem) {
+      if (!activeIdxMap || !activeDictBytes) return { pron: "", mean: "" };
       const candidates = [
         stem,
         stem ? stem.toLowerCase() : "",
@@ -786,20 +746,26 @@ title: Kindle Vocab 추출기
           const [offset, size] = activeIdxMap.get(key);
           if (offset + size <= activeDictBytes.length) {
             const raw = utf8Decoder.decode(activeDictBytes.subarray(offset, offset + size));
-            return cleanDictText(raw);
+            const cleaned = cleanDictText(raw);
+            return splitPronunciationAndMeaning(cleaned);
           }
         }
       }
-      return "";
+      return { pron: "", mean: "" };
     }
 
     function applyMeanings() {
       if (currentDictMode === "none" || !activeIdxMap || !activeDictBytes) {
-        allRecords.forEach((r) => { r.mean = ""; });
+        allRecords.forEach((r) => {
+          r.pron = "";
+          r.mean = "";
+        });
         return;
       }
       allRecords.forEach((r) => {
-        r.mean = lookupMeaning(r.word, r.stem);
+        const res = lookupEntry(r.word, r.stem);
+        r.pron = res.pron;
+        r.mean = res.mean;
       });
     }
 
@@ -837,7 +803,7 @@ title: Kindle Vocab 추출기
         activeDictBytes = builtinCache.dictBytes;
         setActiveDictButton("builtin");
         applyMeanings();
-        setStatus("내장 영한 사전이 적용되었습니다.", "success");
+        setStatus("내장 영한 사전이 적용되었습니다. (발음 / 뜻 자동 분리)", "success");
         showBookStep();
       } catch (err) {
         console.error(err);
@@ -873,7 +839,7 @@ title: Kindle Vocab 추출기
         customDictSub.textContent = `로드됨: ${customIdxFile.name}`;
         setActiveDictButton("custom");
         applyMeanings();
-        setStatus("사용자 사전이 적용되었습니다.", "success");
+        setStatus("사용자 사전이 적용되었습니다. (발음 / 뜻 자동 분리)", "success");
         showBookStep();
       } catch (err) {
         console.error(err);
@@ -917,7 +883,7 @@ title: Kindle Vocab 추출기
       const rows = result[0].values;
 
       return rows.map((row) => {
-        const obj = { mean: "" };
+        const obj = { pron: "", mean: "" };
         cols.forEach((col, i) => {
           obj[col] = row[i] === null || row[i] === undefined ? "" : String(row[i]);
         });
@@ -927,7 +893,7 @@ title: Kindle Vocab 추출기
       });
     }
 
-    async function loadVocabDb(file, labelOverride) {
+    async function loadVocabDb(file) {
       setStatus("vocab.db를 읽는 중...", "info");
       dictStep.classList.add("kv-hidden");
       bookStep.classList.add("kv-hidden");
@@ -947,7 +913,7 @@ title: Kindle Vocab 추출기
 
         dbDropZone.classList.add("loaded");
         dbBadge.classList.remove("kv-hidden");
-        dbBadge.textContent = `${labelOverride || file.name} (${allRecords.length}개 단어)`;
+        dbBadge.textContent = `${file.name} (${allRecords.length}개 단어)`;
 
         setStatus("아래에서 사전 사용 방식을 선택해 주세요.", "info");
         dictStep.classList.remove("kv-hidden");
@@ -963,12 +929,7 @@ title: Kindle Vocab 추출기
     }
 
     function updateDirtyUi() {
-      if (isDirty) {
-        dirtyBar.classList.remove("kv-hidden");
-        saveToKindleBtn.classList.toggle("kv-hidden", !dbFileHandle);
-      } else {
-        dirtyBar.classList.add("kv-hidden");
-      }
+      dirtyBar.classList.toggle("kv-hidden", !isDirty);
     }
 
     function groupRecordsByBook() {
@@ -1015,7 +976,6 @@ title: Kindle Vocab 추출기
 
     function renderBookList() {
       const books = groupRecordsByBook();
-      // 존재하지 않는 키 정리
       const validKeys = new Set(books.map((b) => b.key));
       Array.from(selectedBookKeys).forEach((k) => {
         if (!validKeys.has(k)) selectedBookKeys.delete(k);
@@ -1036,7 +996,9 @@ title: Kindle Vocab 추출기
         const itemEl = document.createElement("div");
         itemEl.className = `kv-book-item ${isSelected ? "selected" : ""}`;
 
-        const matchedCount = useDict ? book.records.filter((r) => r.mean).length : 0;
+        const matchedCount = useDict
+          ? book.records.filter((r) => r.mean || r.pron).length
+          : 0;
         const matchText = useDict ? ` · 뜻 매칭 ${matchedCount}/${book.records.length}` : "";
         const authorText = book.authors ? ` · ${book.authors}` : "";
         const dateText = book.latestDate ? ` · 최근 ${book.latestDate}` : "";
@@ -1066,7 +1028,6 @@ title: Kindle Vocab 추출기
       });
     }
 
-    // 전체 선택 체크박스
     selectAllChk.addEventListener("change", (e) => {
       const books = groupRecordsByBook();
       if (e.target.checked) {
@@ -1081,17 +1042,17 @@ title: Kindle Vocab 추출기
       return `"${String(val || "").replace(/"/g, '""')}"`;
     }
 
-    function downloadSingleBookCsv(bookEntry, includeMean) {
-      const header = includeMean
-        ? ["단어", "원형", "뜻", "예문", "책제목", "저자", "상태", "조회일"]
+    function downloadSingleBookCsv(bookEntry, includeDict) {
+      const header = includeDict
+        ? ["단어", "원형", "발음", "뜻", "예문", "책제목", "저자", "상태", "조회일"]
         : ["단어", "원형", "예문", "책제목", "저자", "상태", "조회일"];
 
       const lines = [header.map(csvEscape).join(",")];
 
       bookEntry.records.forEach((r) => {
         const statusText = String(r.category) === "100" ? "암기 완료" : "학습 중";
-        const row = includeMean
-          ? [r.word, r.stem, r.mean, r.usage, r.book_title, r.authors, statusText, r.date]
+        const row = includeDict
+          ? [r.word, r.stem, r.pron, r.mean, r.usage, r.book_title, r.authors, statusText, r.date]
           : [r.word, r.stem, r.usage, r.book_title, r.authors, statusText, r.date];
         lines.push(row.map(csvEscape).join(","));
       });
@@ -1116,11 +1077,11 @@ title: Kindle Vocab 추출기
       const books = groupRecordsByBook().filter((b) => selectedBookKeys.has(b.key));
       if (books.length === 0) return;
 
-      const includeMean = currentDictMode === "builtin" || currentDictMode === "custom";
+      const includeDict = currentDictMode === "builtin" || currentDictMode === "custom";
       downloadSelectedBtn.disabled = true;
 
       for (const book of books) {
-        downloadSingleBookCsv(book, includeMean);
+        downloadSingleBookCsv(book, includeDict);
         if (books.length > 1) {
           await new Promise((r) => setTimeout(r, 280));
         }
@@ -1161,37 +1122,11 @@ title: Kindle Vocab 추출기
         isDirty = true;
         updateDirtyUi();
         renderBookList();
-        setStatus(`선택한 ${books.length}권을 삭제했습니다. 킨들에 반영하려면 상단의 저장 버튼을 누르세요.`, "success");
+        setStatus(`선택한 ${books.length}권을 삭제했습니다. 킨들에 반영하려면 '수정된 vocab.db 다운로드'를 눌러 덮어써 주세요.`, "success");
       } catch (err) {
         try { dbInstance.run("ROLLBACK;"); } catch (e) {}
         console.error(err);
         setStatus("삭제 처리 중 오류가 발생했습니다.");
-      }
-    });
-
-    // 수정된 vocab.db를 킨들에 직접 쓰기
-    saveToKindleBtn.addEventListener("click", async () => {
-      if (!dbInstance || !dbFileHandle) return;
-      try {
-        let perm = await dbFileHandle.queryPermission({ mode: "readwrite" });
-        if (perm !== "granted") {
-          perm = await dbFileHandle.requestPermission({ mode: "readwrite" });
-          if (perm !== "granted") {
-            setStatus("킨들 vocab.db 쓰기 권한이 거부되었습니다. '수정된 vocab.db 다운로드'를 이용해 직접 덮어써 주세요.");
-            return;
-          }
-        }
-        const data = dbInstance.export();
-        const writable = await dbFileHandle.createWritable();
-        await writable.write(data);
-        await writable.close();
-
-        isDirty = false;
-        updateDirtyUi();
-        setStatus("수정된 내용을 킨들 vocab.db에 저장했습니다.", "success");
-      } catch (err) {
-        console.error(err);
-        setStatus("킨들 파일에 직접 쓰지 못했습니다. '수정된 vocab.db 다운로드' 버튼을 이용해 주세요.");
       }
     });
 
