@@ -399,9 +399,9 @@ title: Kindle Vocab 추출기
   <!-- 1단계: voca 추출 프로그램 다운로드 & vocab.db 넣기 -->
   <div class="kv-source-grid">
     <div class="kv-tool-card">
-      <p class="kv-tool-desc">윈도우에서 킨들의 vocab.db 추출 프로그램</p>
+      <p class="kv-tool-desc">vocab.db 추출 프로그램 for 윈도우</p>
       <button type="button" id="kvDownloadBatBtn" class="kv-btn kv-btn-primary">voca 추출 프로그램</button>
-      <p class="kv-tool-info">ⓘ 구형기기는 E:\system\vocabulary\vocab.db 경로에서 vocab.db 파일을 추출할 수 있습니다</p>
+      <p class="kv-tool-info">ⓘ 구형기기는 E:\system\vocabulary\ 경로에서 vocab.db 직접 추출 가능 (드라이브는 D:, E:, F:로 바뀔 수 있음)</p>
     </div>
 
     <div id="kvDbDropZone" class="kv-drop-zone">
