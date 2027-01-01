@@ -4,8 +4,6 @@ layout: page
 
 title: Kindle Vocab 추출기
 
-permalink: /kindle-voca/
-
 \---
 
 
